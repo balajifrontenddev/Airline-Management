@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airline Management System</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <script src="./script.js"></script>
+    <div class="container">
+        <div class="header">
+            <h1>✈️ Airline Management System</h1>
+            <p>Manage flights, bookings, and passengers efficiently</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('dashboard')">Dashboard</button>
+            <button class="tab" onclick="switchTab('flights')">Flights</button>
+            <button class="tab" onclick="switchTab('bookings')">Bookings</button>
+            <button class="tab" onclick="switchTab('passengers')">Passengers</button>
+        </div>
+
+        <div class="content">
+            <div id="dashboard" class="tab-content active">
+                <h2 style="margin-bottom: 20px;">Dashboard Overview</h2>
+                <div class="stats">
+                    <div class="stat-card">
+                        <h3 id="totalFlights">0</h3>
+                        <p>Total Flights</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalPassengers">0</h3>
+                        <p>Total Passengers</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="flights" class="tab-content">
+                <h2 style="margin-bottom: 20px;">Flight Management</h2>
+                <div class="grid-2">
+                    <div>
+                        <label>Flight Number</label>
+                        <input type="text" id="flightNumber" placeholder="e.g., AA123">
+                    </div>
+                    <div>
+                        <label>Airline</label>
+                        <input type="text" id="airline" placeholder="e.g., American Airlines">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Origin</label>
+                        <input type="text" id="origin" placeholder="e.g., New York (JFK)">
+                    </div>
+                    <div>
+                        <label>Destination</label>
+                        <input type="text" id="destination" placeholder="e.g., Los Angeles (LAX)">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Departure Time</label>
+                        <input type="datetime-local" id="departureTime">
+                    </div>
+                    <div>
+                        <label>Arrival Time</label>
+                        <input type="datetime-local" id="arrivalTime">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Total Seats</label>
+                        <input type="number" id="totalSeats" placeholder="e.g., 180">
+                    </div>
+                    <div>
+                        <label>Price ($)</label>
+                        <input type="number" id="price" placeholder="e.g., 299">
+                    </div>
+                </div>
+                <button class="btn" onclick="addFlight()">Add Flight</button>
+
+                <div id="flightsList"></div>
+            </div>
+
+            <div id="bookings" class="tab-content">
+                <h2 style="margin-bottom: 20px;">Booking Management</h2>
+                <div class="form-group">
+                    <label>Select Flight</label>
+                    <select id="bookingFlight"></select>
+                </div>
+                <div class="form-group">
+                    <label>Select Passenger</label>
+                    <select id="bookingPassenger"></select>
+                </div>
+                <div class="form-group">
+                    <label>Seat Number</label>
+                    <input type="text" id="seatNumber" placeholder="e.g., 12A">
+                </div>
+                <button class="btn" onclick="addBooking()">Create Booking</button>
+
+                <div id="bookingsList"></div>
+            </div>
+
+            <div id="passengers" class="tab-content">
+                <h2 style="margin-bottom: 20px;">Passenger Management</h2>
+                <div class="grid-2">
+                    <div>
+                        <label>First Name</label>
+                        <input type="text" id="firstName" placeholder="First Name">
+                    </div>
+                    <div>
+                        <label>Last Name</label>
+                        <input type="text" id="lastName" placeholder="Last Name">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="email@example.com">
+                    </div>
+                    <div>
+                        <label>Phone</label>
+                        <input type="tel" id="phone" placeholder="+1 234 567 8900">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Passport Number</label>
+                    <input type="text" id="passport" placeholder="Passport Number">
+                </div>
+                <button class="btn" onclick="addPassenger()">Add Passenger</button>
+
+                <div id="passengersList"></div>
+            </div>
+        </div>
+    </div>
+
+   
+</body>
+</html>
